@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Energy Trading Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h1>GREEN SMART</h1>
+                <div class="beta">BETA</div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-page="dashboard">
+                    <i>📊</i> Dashboard
+                </li>
+                <li class="nav-item" data-page="trading">
+                    <i>⚡</i> Energy Trading
+                </li>
+                <li class="nav-item" data-page="forecast">
+                    <i>📈</i> Demand Forecast
+                </li>
+                <li class="nav-item" data-page="usage">
+                    <i>📜</i> Usage History
+                </li>
+                <li class="nav-item" data-page="appliances">
+                    <i>🏠</i> Appliances
+                </li>
+                <li class="nav-item" data-page="tokens">
+                    <i>🪙</i> Energy Tokens
+                </li>
+                <li class="nav-item" data-page="emissions">
+                    <i>🌱</i> Emissions
+                </li>
+                <li class="nav-item" data-page="profile">
+                    <i>👤</i> Profile
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div class="page active" id="dashboard">
+                <div class="header">
+                    <div>
+                        <h1 class="page-title">Energy Dashboard</h1>
+                    </div>
+                    <div>
+                        <div class="date-filter">
+                            <button class="filter-btn">TODAY</button>
+                            <button class="filter-btn active">MONTH</button>
+                            <button class="filter-btn">YEAR</button>
+                        </div>
+                        <div class="current-date">August 2025</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Cost Predicted -->
+                    <div class="card">
+                        <div class="card-header">Cost Predicted</div>
+                        <div class="cost-circle">
+                            <div class="cost-amount" id="costPredictedTotal">
+                                Total<br>$--
+                            </div>
+                        </div>
+                        <div class="energy-legend">
+                            <div class="legend-item">
+                                <div class="legend-color electricity"></div>
+                                <span>Electricity</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color gas"></div>
+                                <span>Gas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Change in Cost -->
+                    <div class="card">
+                        <div class="card-header">Change in Cost</div>
+                        <div class="cost-bars">
+                            <div class="cost-bar bar-may">
+                                <div class="bar-value">$203</div>
+                            </div>
+                            <div class="cost-bar bar-jun">
+                                <div class="bar-value">$214</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-around; margin-bottom: 15px;">
+                            <div class="bar-label">May</div>
+                            <div class="bar-label">Aug</div>
+                        </div>
+                        <div class="cost-change">
+                            <div class="change-percentage">▲ 5.42%</div>
+                            <div class="change-label">INCREASE IN COST</div>
+                        </div>
+                    </div>
+
+                    <!-- Usage Estimate -->
+                    <div class="card">
+                        <div class="card-header">Usage Estimate</div>
+                        <div class="usage-stats">
+                            <div class="stat-item">
+                                <div class="stat-value" id="usageTillNow">Till Now: -- kWh</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="usagePredicted">Predicted: -- kWh</div>
+                            </div>
+                        </div>
+                        <div class="usage-chart">
+                            <div style="width: 100%; height: 80px; background: linear-gradient(to top, #ef4444 0%, #f59e0b 50%, #10b981 100%); border-radius: 8px; position: relative;">
+                                <div style="position: absolute; bottom: 10px; left: 10px; font-size: 12px;">0</div>
+                                <div style="position: absolute; top: 10px; right: 10px; font-size: 12px;">500</div>
+                                <div style="position: absolute; bottom: 40%; right: 20px; width: 8px; height: 8px; background: #ef4444; border-radius: 50%;"></div>
+                                <div style="position: absolute; bottom: 20%; right: 40px; width: 8px; height: 8px; background: #f59e0b; border-radius: 50%;"></div>
+                            </div>
+                        </div>
+                        <div style="text-align: center; font-size: 12px; opacity: 0.8;">Aug 1 - Aug 31</div>
+                    </div>
+
+                    <!-- Live Consumption (from DB) -->
+                    <div class="card">
+                        <div class="card-header">Live Consumption (DB)</div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <div>
+                                <div style="font-size: 18px; opacity: 0.9;">Latest Reading</div>
+                                <div id="liveConsumptionValue" style="font-size: 28px; font-weight: bold; color: #10b981;">-- kWh</div>
+                                <div id="liveConsumptionTime" style="font-size: 12px; opacity: 0.8; margin-top: 4px;">--</div>
+                            </div>
+                            <div>
+                                <button id="startSimBtn" class="btn btn-primary" style="margin-right: 10px;">Start Simulation</button>
+                                <button id="stopSimBtn" class="btn btn-secondary">Stop</button>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 20px;">
+                            <div>
+                                <div style="font-size: 12px; opacity: 0.8;">Total (session)</div>
+                                <div id="summaryTotalKwh" style="font-size: 16px; font-weight: bold;">-- kWh</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 12px; opacity: 0.8;">Avg / sample</div>
+                                <div id="summaryAvgKwh" style="font-size: 16px; font-weight: bold;">-- kWh</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 12px; opacity: 0.8;">Samples</div>
+                                <div id="summarySamples" style="font-size: 16px; font-weight: bold;">--</div>
+                            </div>
+                        </div>
+                        <div id="simStatus" style="font-size: 12px; opacity: 0.8; margin-top: 10px;">Simulation: --</div>
+                    </div>
+
+                    <!-- Model Training -->
+                    <div class="card">
+                        <div class="card-header">Model Training</div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <div>
+                                <div style="font-size: 18px; opacity: 0.9;">Retrain Energy Prediction Model</div>
+                                <div id="modelStatusText" style="font-size: 12px; opacity: 0.8; margin-top: 4px;">Status: Unknown</div>
+                            </div>
+                            <div>
+                                <button id="retrainBtn" class="btn btn-primary">Retrain Model</button>
+                            </div>
+                        </div>
+                        <div style="font-size: 12px; opacity: 0.8;">Last retrain: <span id="lastRetrainAt">--</span></div>
+                    </div>
+
+                    <!-- Active Appliances -->
+                    <div class="card">
+                        <div class="card-header">Active Appliances</div>
+                        <div class="appliance-list">
+                            <div class="appliance-item">
+                                <div class="appliance-info">
+                                    <span>Heating & AC</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div class="appliance-bar">
+                                        <div class="appliance-usage heating" style="width: 70%;"></div>
+                                    </div>
+                                    <div class="appliance-value">1.4 kWh</div>
+                                </div>
+                            </div>
+                            <div class="appliance-item">
+                                <div class="appliance-info">
+                                    <span>EV Charge</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div class="appliance-bar">
+                                        <div class="appliance-usage ev-charge" style="width: 45%;"></div>
+                                    </div>
+                                    <div class="appliance-value">0.9 kWh</div>
+                                </div>
+                            </div>
+                            <div class="appliance-item">
+                                <div class="appliance-info">
+                                    <span>Plug Loads</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div class="appliance-bar">
+                                        <div class="appliance-usage plug-loads" style="width: 40%;"></div>
+                                    </div>
+                                    <div class="appliance-value">0.8 kWh</div>
+                                </div>
+                            </div>
+                            <div class="appliance-item">
+                                <div class="appliance-info">
+                                    <span>Refrigeration</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div class="appliance-bar">
+                                        <div class="appliance-usage refrigeration" style="width: 35%;"></div>
+                                    </div>
+                                    <div class="appliance-value">0.7 kWh</div>
+                                </div>
+                            </div>
+                            <div class="appliance-item">
+                                <div class="appliance-info">
+                                    <span>Lighting</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div class="appliance-bar">
+                                        <div class="appliance-usage lighting" style="width: 25%;"></div>
+                                    </div>
+                                    <div class="appliance-value">0.4 kWh</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Energy Intensity -->
+                    <div class="card">
+                        <div class="card-header">Energy Intensity</div>
+                        <div class="intensity-circle">
+                            <div class="intensity-value">
+                                47<br>
+                                <span class="intensity-unit">kWh/Sqft</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carbon Footprint -->
+                    <div class="card">
+                        <div class="card-header">Carbon Footprint</div>
+                        <div class="carbon-stats">
+                            <div class="carbon-item">
+                                <div class="carbon-label">Emission Till Date</div>
+                                <div class="carbon-value">36.4 Kg of CO2</div>
+                            </div>
+                            <div class="carbon-item">
+                                <div class="carbon-label">Predicted</div>
+                                <div class="carbon-value">181.8 Kg of CO2</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 30px;">
+                            <div class="carbon-label" style="margin-bottom: 10px;">Green Energy Generated</div>
+                            <div class="green-energy-bar">
+                                <div class="green-progress"></div>
+                            </div>
+                            <div class="goal-label">
+                                <span>Green Energy Generated</span>
+                                <span>Goal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Usage History Page -->
+            <div class="page" id="usage">
+                <div class="header">
+                    <div>
+                        <h1 class="page-title">Usage History</h1>
+                    </div>
+                    <div class="date-filter">
+                        <select id="usageRange" class="filter-btn">
+                            <option value="24h" selected>Last 24 Hours</option>
+                            <option value="7d">Last 7 Days</option>
+                            <option value="limit:10">Last 10 Samples</option>
+                            <option value="limit:100">Last 100 Samples</option>
+                            <option value="limit:1000">Last 1000 Samples</option>
+                        </select>
+                        <button id="usageRefresh" class="filter-btn">Refresh</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">History</div>
+                    <div style="height: 280px;">
+                        <canvas id="usageChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span>Usage History</span>
+                            <span id="usageCount" style="font-size: 0.9em; color: #9ca3af;">0 records</span>
+                        </div>
+                    </div>
+                    <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                        <table class="table" style="margin: 0;">
+                            <thead style="position: sticky; top: 0; background: #1f2937; z-index: 10;">
+                                <tr>
+                                    <th style="width: 25%;">Date & Time</th>
+                                    <th style="width: 15%;">Consumption</th>
+                                    <th style="width: 15%;">Hour</th>
+                                    <th style="width: 20%;">Day</th>
+                                    <th style="width: 15%;">Status</th>
+                                    <th style="width: 10%;">Trend</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usageTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Energy Trading Page -->
+            <div class="page" id="trading">
+                <div class="header">
+                    <h1 class="page-title">Energy Trading</h1>
+                </div>
+
+                <div class="trading-grid">
+                    <!-- Trade Form -->
+                    <div class="trade-form">
+                        <h3 style="margin-bottom: 20px;">Create Energy Trade</h3>
+                        <form id="tradeForm">
+                            <div class="form-group">
+                                <label for="tradeType">Trade Type</label>
+                                <select id="tradeType">
+                                    <option value="buy">Buy Energy</option>
+                                    <option value="sell">Sell Energy</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="energyAmount">Energy Amount (kWh)</label>
+                                <input type="number" id="energyAmount" placeholder="Enter amount" min="0.1" step="0.1">
+                            </div>
+                            <div class="card" style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px; margin-bottom: 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div style="font-size: 12px; opacity: 0.8;">Conversion Rate</div>
+                                    <div id="marketConversionRate" style="font-weight: bold;">--</div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+                                    <div style="font-size: 12px; opacity: 0.8;">Price per Token (wei)</div>
+                                    <div id="marketPricePerToken" style="font-weight: bold;">--</div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+                                    <div style="font-size: 12px; opacity: 0.8;">Estimated Tokens</div>
+                                    <div id="estimatedTokens" style="font-weight: bold;">0</div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+                                    <div style="font-size: 12px; opacity: 0.8;">Estimated Total (wei)</div>
+                                    <div id="estimatedTotalWei" style="font-weight: bold;">0</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button type="submit" class="btn btn-primary">Submit Trade</button>
+                                <button type="button" class="btn btn-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Session Wallet Card -->
+                    <div class="card">
+                        <div class="card-header">Session Wallet</div>
+                        <div>
+                            <div style="font-size: 12px; opacity: 0.8;">Regenerates each login</div>
+                            <div id="sessionWalletAddress" style="font-size: 14px; font-weight: bold; margin-top: 8px;">--</div>
+                            <div style="margin-top: 10px; font-size: 12px; opacity: 0.8;">Your KWh Tokens</div>
+                            <div id="sessionTokenBalance" style="font-size: 24px; font-weight: bold; color: #10b981;">--</div>
+                            <div style="font-size: 11px; opacity: 0.7; margin-top: 5px; font-style: italic;">💡 Earn tokens by selling surplus energy!</div>
+                            <div id="settlementResult" style="font-size: 12px; opacity: 0.8; margin-top: 10px;">Awaiting trade submission...</div>
+                        </div>
+                    </div>
+
+                    <!-- Available Trades -->
+                    <div class="card">
+                        <div class="card-header">Available Trades</div>
+                        <div class="trade-history" id="availableTrades">
+                            <!-- Trades will be rendered here dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trade History -->
+                <div class="card">
+                    <div class="card-header">Recent Trade History</div>
+                    <div class="trade-history" id="tradeHistory">
+                        <div class="trade-item">
+                            <div class="trade-header">
+                                <span class="trade-type trade-buy">COMPLETED</span>
+                                <span>4.5 kWh Purchased</span>
+                            </div>
+                            <div class="trade-details">
+                                <div>Price: $0.17/kWh | Total: $0.77 | Aug 8, 2025</div>
+                                <div>Seller: Grid Node #247 | Delivery: Completed</div>
+                            </div>
+                        </div>
+                        <div class="trade-item sell">
+                            <div class="trade-header">
+                                <span class="trade-type trade-sell">COMPLETED</span>
+                                <span>6.2 kWh Sold</span>
+                            </div>
+                            <div class="trade-details">
+                                <div>Price: $0.16/kWh | Total: $0.99 | Aug 7, 2025</div>
+                                <div>Buyer: Home User #129 | Source: Solar Panel</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demand Forecast Page -->
+            <div class="page" id="forecast">
+                <div class="header">
+                    <h1 class="page-title">Demand Forecasting</h1>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">Next 24 Hours Forecast</div>
+                        <div style="height: 220px; position: relative;">
+                            <canvas id="forecastChart" height="220"></canvas>
+                        </div>
+                        <div style="text-align: center; margin-top: 15px;">
+                            <div id="peakText" style="font-weight: bold; font-size: 18px;">Peak: --</div>
+                            <div id="lowText" style="opacity: 0.8; font-size: 14px;">Low: --</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Make a Prediction</div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <input id="predMonth" type="number" min="1" max="12" placeholder="Month (1-12)" class="form-control" style="padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+                            <input id="predDOW" type="number" min="0" max="6" placeholder="Day of Week (0=Mon)" class="form-control" style="padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+                            <input id="predHour" type="number" min="0" max="23" placeholder="Hour (0-23)" class="form-control" style="padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button id="predBtn" class="btn btn-primary">Predict</button>
+                            <div id="predResult" style="align-self: center; font-weight: bold; margin-left: 10px;">--</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Solar Production Forecast</div>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div style="font-size: 32px; font-weight: bold; color: #f59e0b;">☀️</div>
+                            <div style="font-size: 24px; font-weight: bold; margin: 10px 0;">12.4 kWh</div>
+                            <div style="opacity: 0.8;">Expected Today</div>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span>Peak Production:</span>
+                                <span>2.8 kWh/h at 1 PM</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>Weather:</span>
+                                <span>Partly Cloudy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">AI Predictions</div>
+                        <div style="space-y: 15px;">
+                            <div style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 8px; border-left: 4px solid #10b981; margin-bottom: 15px;">
+                                <div style="font-weight: bold; margin-bottom: 5px;">Surplus Energy Available</div>
+                                <div style="font-size: 14px; opacity: 0.9;">3.2 kWh expected surplus between 11 AM - 3 PM</div>
+                            </div>
+                            <div style="background: rgba(245, 158, 11, 0.1); padding: 15px; border-radius: 8px; border-left: 4px solid #f59e0b; margin-bottom: 15px;">
+                                <div style="font-weight: bold; margin-bottom: 5px;">High Demand Alert</div>
+                                <div style="font-size: 14px; opacity: 0.9;">Peak usage expected at 7 PM - Consider pre-buying energy</div>
+                            </div>
+                            <div style="background: rgba(59, 130, 246, 0.1); padding: 15px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                                <div style="font-weight: bold; margin-bottom: 5px;">Optimal Trading Window</div>
+                                <div style="font-size: 14px; opacity: 0.9;">Best selling prices expected between 12 PM - 2 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appliances Page -->
+            <div class="page" id="appliances">
+                <div class="header">
+                    <h1 class="page-title">Smart Appliances</h1>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">Appliance Control</div>
+                        <div class="appliance-list">
+                            <div style="background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-weight: bold;">Smart Thermostat</div>
+                                        <div style="font-size: 12px; opacity: 0.8;">Currently: 72°F</div>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="font-size: 24px;">🌡️</span>
+                                        <label style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                                            <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                                            <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #6b7280; transition: .4s; border-radius: 24px;"></span>
+                                            <span style="position: absolute; content: ''; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-weight: bold;">EV Charger</div>
+                                        <div style="font-size: 12px; opacity: 0.8;">Battery: 85%</div>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="font-size: 24px;">🔋</span>
+                                        <label style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                                            <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                                            <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #6b7280; transition: .4s; border-radius: 24px;"></span>
+                                            <span style="position: absolute; content: ''; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-weight: bold;">Water Heater</div>
+                                        <div style="font-size: 12px; opacity: 0.8;">Smart Schedule: ON</div>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="font-size: 24px;">💧</span>
+                                        <label style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                                            <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                                            <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #6b7280; transition: .4s; border-radius: 24px;"></span>
+                                            <span style="position: absolute; content: ''; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Energy Optimization</div>
+                        <div style="space-y: 20px;">
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span>Load Balancing</span>
+                                    <span>Auto</span>
+                                </div>
+                                <div style="width: 100%; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px;">
+                                    <div style="width: 80%; height: 100%; background: #10b981; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span>Peak Shaving</span>
+                                    <span>Active</span>
+                                </div>
+                                <div style="width: 100%; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px;">
+                                    <div style="width: 65%; height: 100%; background: #f59e0b; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 8px;">
+                                <div style="font-weight: bold; margin-bottom: 5px;">💡 Smart Tip</div>
+                                <div style="font-size: 14px;">Schedule your EV charging during solar peak hours (11 AM - 3 PM) to maximize savings!</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Usage Analytics</div>
+                        <div style="height: 200px; position: relative; background: linear-gradient(45deg, rgba(16, 185, 129, 0.1), rgba(245, 158, 11, 0.1)); border-radius: 8px; padding: 20px;">
+                            <div style="position: absolute; top: 20px; left: 20px;">
+                                <div style="font-size: 18px; font-weight: bold;">Today's Consumption</div>
+                                <div style="font-size: 24px; color: #10b981; margin-top: 5px;">8.4 kWh</div>
+                            </div>
+                            <div style="position: absolute; top: 20px; right: 20px;">
+                                <div style="font-size: 18px; font-weight: bold;">Efficiency</div>
+                                <div style="font-size: 24px; color: #f59e0b; margin-top: 5px;">92%</div>
+                            </div>
+                            <div style="position: absolute; bottom: 20px; left: 20px;">
+                                <div style="font-size: 14px; opacity: 0.8;">Peak Hour: 7 PM</div>
+                                <div style="font-size: 14px; opacity: 0.8;">Most Used: Heating & AC</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Energy Tokens Page -->
+            <div class="page" id="tokens">
+                <div class="header">
+                    <h1 class="page-title">Energy Tokens</h1>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">Token Balance</div>
+                        <div style="text-align: center; margin: 30px 0;">
+                            <div style="font-size: 48px; margin-bottom: 10px;">🪙</div>
+                            <div id="tokenBalanceDisplay" style="font-size: 32px; font-weight: bold; color: #f59e0b;">--</div>
+                            <div style="opacity: 0.8; margin-top: 5px;">KWH TOKENS</div>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span>Token Price:</span>
+                                <div style="text-align: right;">
+                                    <div id="tokenPriceUSD" style="font-weight: bold;">$0.16</div>
+                                    <div id="tokenPriceINR" style="font-size: 12px; opacity: 0.8; margin-top: 2px;">₹13.30</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
+                                <span>Total Value:</span>
+                                <div style="text-align: right;">
+                                    <div id="totalValueUSD" style="font-weight: bold; color: #10b981;">$--</div>
+                                    <div id="totalValueINR" style="font-size: 12px; opacity: 0.8; color: #10b981; margin-top: 2px;">₹--</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
+                                <span>Wallet Address:</span>
+                                <span id="tokenWalletAddress" style="font-size: 12px; opacity: 0.8;">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Token Activity</div>
+                        <div style="space-y: 15px;">
+                            <div style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-weight: bold;">Tokens Earned</div>
+                                        <div style="font-size: 12px; opacity: 0.8;">From selling energy</div>
+                                    </div>
+                                    <div id="tokensEarnedDisplay" style="color: #10b981; font-weight: bold;">+--</div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: rgba(239, 68, 68, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-weight: bold;">Tokens Spent</div>
+                                        <div style="font-size: 12px; opacity: 0.8;">From buying energy</div>
+                                    </div>
+                                    <div id="tokensSpentDisplay" style="color: #ef4444; font-weight: bold;">---</div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: rgba(59, 130, 246, 0.1); padding: 15px; border-radius: 8px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-weight: bold;">Net Position</div>
+                                        <div style="font-size: 12px; opacity: 0.8;">Earned minus spent</div>
+                                    </div>
+                                    <div id="netTokensDisplay" style="color: #3b82f6; font-weight: bold;">--</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Trading Statistics</div>
+                        <div style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 8px;">
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                    <span>Total Trades</span>
+                                    <span id="totalTradesDisplay" style="color: #10b981; font-weight: bold;">--</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span>Initial Allocation</span>
+                                    <span style="color: #f59e0b;">10,000 KWH</span>
+                                </div>
+                            </div>
+                            <div style="padding: 15px; background: rgba(59, 130, 246, 0.1); border-radius: 8px; border-left: 4px solid #3b82f6;">
+                                <div style="font-size: 12px; opacity: 0.9; margin-bottom: 5px;">💡 Trading Tip</div>
+                                <div style="font-size: 13px;">Sell surplus energy to earn more tokens. No balance required to sell!</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Transaction History</div>
+                        <div id="tokenTransactionHistory" class="trade-history">
+                            <div style="text-align: center; padding: 30px; opacity: 0.6;">
+                                <div style="font-size: 24px; margin-bottom: 10px;">📊</div>
+                                <div>Loading transaction history...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emissions Page -->
+            <div class="page" id="emissions">
+                <div class="header">
+                    <h1 class="page-title">Carbon Emissions</h1>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">Monthly Carbon Footprint</div>
+                        <div style="text-align: center; margin: 30px 0;">
+                            <div style="font-size: 48px; margin-bottom: 10px;">🌱</div>
+                            <div style="font-size: 32px; font-weight: bold; color: #10b981;">36.4 kg</div>
+                            <div style="opacity: 0.8; margin-top: 5px;">CO2 EMISSIONS</div>
+                        </div>
+                        <div style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span>vs Last Month:</span>
+                                <span style="color: #10b981;">-12.5%</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>Target for Month:</span>
+                                <span>40 kg CO2</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Green Energy Impact</div>
+                        <div style="margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span>Renewable Energy Used</span>
+                                <span style="font-weight: bold;">68.5%</span>
+                            </div>
+                            <div style="width: 100%; height: 12px; background: rgba(255, 255, 255, 0.1); border-radius: 6px;">
+                                <div style="width: 68.5%; height: 100%; background: linear-gradient(90deg, #10b981, #059669); border-radius: 6px;"></div>
+                            </div>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 8px;">
+                            <div style="font-weight: bold; margin-bottom: 10px;">🌞 Solar Contribution</div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>Generated Today:</span>
+                                <span>12.4 kWh</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>CO2 Avoided:</span>
+                                <span style="color: #10b981;">-8.7 kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Emission Sources</div>
+                        <div style="space-y: 15px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div style="width: 12px; height: 12px; background: #ef4444; border-radius: 2px;"></div>
+                                    <span>Grid Electricity</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div style="width: 100px; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px;">
+                                        <div style="width: 60%; height: 100%; background: #ef4444; border-radius: 4px;"></div>
+                                    </div>
+                                    <span>21.8 kg</span>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div style="width: 12px; height: 12px; background: #f59e0b; border-radius: 2px;"></div>
+                                    <span>Natural Gas</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div style="width: 100px; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px;">
+                                        <div style="width: 40%; height: 100%; background: #f59e0b; border-radius: 4px;"></div>
+                                    </div>
+                                    <span>14.6 kg</span>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div style="width: 12px; height: 12px; background: #10b981; border-radius: 2px;"></div>
+                                    <span>Renewable</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div style="width: 100px; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px;">
+                                        <div style="width: 0%; height: 100%; background: #10b981; border-radius: 4px;"></div>
+                                    </div>
+                                    <span>0.0 kg</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Sustainability Goals</div>
+                        <div style="space-y: 20px;">
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span>Carbon Neutral Target</span>
+                                    <span>75% Complete</span>
+                                </div>
+                                <div style="width: 100%; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px;">
+                                    <div style="width: 75%; height: 100%; background: #10b981; border-radius: 4px;"></div>
+                                </div>
+                                <div style="font-size: 12px; opacity: 0.8; margin-top: 5px;">Target Date: Dec 2025</div>
+                            </div>
+                            
+                            <div style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 8px;">
+                                <div style="font-weight: bold; margin-bottom: 5px;">🎯 Next Milestone</div>
+                                <div style="font-size: 14px;">Reduce emissions by 5 kg CO2 to reach 80% renewable energy usage</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div class="page" id="profile">
+                <div class="header">
+                    <h1 class="page-title">User Profile</h1>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">Account Information</div>
+                        <div style="text-align: center; margin-bottom: 30px;">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 32px;">
+                                👤
+                            </div>
+                            <div id="profileUserName" style="font-size: 20px; font-weight: bold;">Green User</div>
+                            <div id="profileUserRole" style="opacity: 0.8; font-size: 14px;">Smart Grid Participant</div>
+                        </div>
+                        <div style="space-y: 15px;">
+                            <div style="background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                                <div style="font-size: 12px; opacity: 0.8; margin-bottom: 5px;">Email</div>
+                                <div id="profileUserEmail">user@greenenergy.com</div>
+                            </div>
+                            <div style="background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                                <div style="font-size: 12px; opacity: 0.8; margin-bottom: 5px;">Location</div>
+                                <div id="profileUserLocation">New Delhi, India</div>
+                            </div>
+                            <div style="background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 8px;">
+                                <div style="font-size: 12px; opacity: 0.8; margin-bottom: 5px;">Member Since</div>
+                                <div id="profileMemberSince">January 2025</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Energy System Setup</div>
+                        <div style="space-y: 15px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <div>
+                                    <div style="font-weight: bold;">Solar Panels</div>
+                                    <div style="font-size: 12px; opacity: 0.8;">8.5 kW System</div>
+                                </div>
+                                <div style="color: #10b981; font-size: 20px;">☀️</div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <div>
+                                    <div style="font-weight: bold;">Battery Storage</div>
+                                    <div style="font-size: 12px; opacity: 0.8;">Tesla Powerwall 2</div>
+                                </div>
+                                <div style="color: #f59e0b; font-size: 20px;">🔋</div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <div>
+                                    <div style="font-weight: bold;">Smart Meter</div>
+                                    <div style="font-size: 12px; opacity: 0.8;">Connected</div>
+                                </div>
+                                <div style="color: #3b82f6; font-size: 20px;">📊</div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div style="font-weight: bold;">EV Charger</div>
+                                    <div style="font-size: 12px; opacity: 0.8;">Level 2 - 240V</div>
+                                </div>
+                                <div style="color: #8b5cf6; font-size: 20px;">🚗</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Trading Statistics</div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 24px; font-weight: bold; color: #10b981;">47</div>
+                                <div style="font-size: 12px; opacity: 0.8;">Successful Trades</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 24px; font-weight: bold; color: #f59e0b;">$156.80</div>
+                                <div style="font-size: 12px; opacity: 0.8;">Total Earnings</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 24px; font-weight: bold; color: #3b82f6;">4.8⭐</div>
+                                <div style="font-size: 12px; opacity: 0.8;">Trust Rating</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 24px; font-weight: bold; color: #8b5cf6;">247</div>
+                                <div style="font-size: 12px; opacity: 0.8;">Green Tokens</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Preferences</div>
+                        <div style="space-y: 20px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                <div>
+                                    <div style="font-weight: bold;">Auto-Trading</div>
+                                    <div style="font-size: 12px; opacity: 0.8;">Enable automatic energy trading</div>
+                                </div>
+                                <label style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                                    <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                                    <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #6b7280; transition: .4s; border-radius: 24px;"></span>
+                                    <span style="position: absolute; content: ''; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;"></span>
+                                </label>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                <div>
+                                    <div style="font-weight: bold;">Price Alerts</div>
+                                    <div style="font-size: 12px; opacity: 0.8;">Notify when prices change</div>
+                                </div>
+                                <label style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                                    <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                                    <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #6b7280; transition: .4s; border-radius: 24px;"></span>
+                                    <span style="position: absolute; content: ''; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;"></span>
+                                </label>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div style="font-weight: bold;">Eco Mode</div>
+                                    <div style="font-size: 12px; opacity: 0.8;">Prioritize green energy sources</div>
+                                </div>
+                                <label style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                                    <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                                    <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #6b7280; transition: .4s; border-radius: 24px;"></span>
+                                    <span style="position: absolute; content: ''; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Security & Blockchain</div>
+                        <div style="space-y: 15px;">
+                            <div style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-weight: bold;">Wallet Address</div>
+                                        <div style="font-size: 12px; opacity: 0.8; font-family: monospace;">0x1a2b...8f9e</div>
+                                    </div>
+                                    <div style="color: #10b981;">✅</div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-weight: bold;">Identity Verified</div>
+                                        <div style="font-size: 12px; opacity: 0.8;">KYC Completed</div>
+                                    </div>
+                                    <div style="color: #10b981;">✅</div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 8px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-weight: bold;">Smart Contract</div>
+                                        <div style="font-size: 12px; opacity: 0.8;">Active & Secure</div>
+                                    </div>
+                                    <div style="color: #10b981;">✅</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Account Actions</div>
+                        <div style="space-y: 15px;">
+                            <button class="btn btn-primary" style="width: 100%; margin-bottom: 15px;">
+                                Update Profile
+                            </button>
+                            <button class="btn btn-secondary" style="width: 100%; margin-bottom: 15px;">
+                                Download Data
+                            </button>
+                            <button class="btn btn-secondary" style="width: 100%; margin-bottom: 15px;">
+                                Security Settings
+                            </button>
+                            <button style="width: 100%; padding: 12px; background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid #ef4444; border-radius: 8px; cursor: pointer;">
+                                Sign Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Chart.js for better charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+        
+</body>
+</html>

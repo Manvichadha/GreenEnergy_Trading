@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Energy Trading Platform - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h1 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .auth-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .success-message {
+            background: #efe;
+            color: #3c3;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1>Green Energy Trading Platform</h1>
+            <p id="auth-subtitle">Sign in to your account</p>
+        </div>
+
+        <div id="error-message" class="error-message"></div>
+        <div id="success-message" class="success-message"></div>
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+
+        <form id="auth-form">
+            <div id="name-fields" class="hidden">
+                <div class="form-group">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" name="first_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" name="last_name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required minlength="6">
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submit-btn">Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+            <p id="auth-switch">
+                Don't have an account? <a href="#" id="switch-link">Sign up</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let isLoginMode = true;
+
+        const authForm = document.getElementById('auth-form');
+        const authSubtitle = document.getElementById('auth-subtitle');
+        const submitBtn = document.getElementById('submit-btn');
+        const switchLink = document.getElementById('switch-link');
+        const nameFields = document.getElementById('name-fields');
+        const errorMessage = document.getElementById('error-message');
+        const successMessage = document.getElementById('success-message');
+        const loading = document.getElementById('loading');
+
+        function toggleMode() {
+            isLoginMode = !isLoginMode;
+            
+            if (isLoginMode) {
+                authSubtitle.textContent = 'Sign in to your account';
+                submitBtn.textContent = 'Sign In';
+                switchLink.innerHTML = 'Don\'t have an account? <a href="#">Sign up</a>';
+                nameFields.classList.add('hidden');
+                // Remove required attribute when fields are hidden
+                document.getElementById('first-name').removeAttribute('required');
+                document.getElementById('last-name').removeAttribute('required');
+            } else {
+                authSubtitle.textContent = 'Create your account';
+                submitBtn.textContent = 'Sign Up';
+                switchLink.innerHTML = 'Already have an account? <a href="#">Sign in</a>';
+                nameFields.classList.remove('hidden');
+                // Add required attribute when fields are shown
+                document.getElementById('first-name').setAttribute('required', '');
+                document.getElementById('last-name').setAttribute('required', '');
+            }
+        }
+
+        function showMessage(message, isError = false) {
+            if (isError) {
+                errorMessage.textContent = message;
+                errorMessage.style.display = 'block';
+                successMessage.style.display = 'none';
+            } else {
+                successMessage.textContent = message;
+                successMessage.style.display = 'block';
+                errorMessage.style.display = 'none';
+            }
+        }
+
+        function hideMessages() {
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+        }
+
+        function showLoading(show) {
+            loading.style.display = show ? 'block' : 'none';
+            submitBtn.disabled = show;
+        }
+
+        switchLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleMode();
+            hideMessages();
+        });
+
+        authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideMessages();
+            showLoading(true);
+
+            const formData = new FormData(authForm);
+            const data = Object.fromEntries(formData.entries());
+
+            // Remove name fields if in login mode
+            if (isLoginMode) {
+                delete data.first_name;
+                delete data.last_name;
+            }
+
+            try {
+                const endpoint = isLoginMode ? '/api/auth/login' : '/api/auth/signup';
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include', // Include cookies in the request
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    console.log('Authentication successful, showing success message...');
+                    showMessage(isLoginMode ? 'Login successful!' : 'Account created successfully!', false);
+                    
+                    // Redirect to main dashboard after successful authentication
+                    console.log('Setting up redirect...');
+                    setTimeout(() => {
+                        console.log('Redirecting to dashboard...');
+                        // Force a complete page reload to ensure session is recognized
+                        window.location.replace('/');
+                    }, 2000);
+                } else {
+                    showMessage(result.error || 'Authentication failed', true);
+                }
+            } catch (error) {
+                showMessage('Network error. Please try again.', true);
+            } finally {
+                showLoading(false);
+            }
+        });
+
+        // Check if user is already logged in
+        async function checkSession() {
+            try {
+                console.log('Checking session...');
+                const response = await fetch('/api/auth/session', {
+                credentials: 'include' // Include cookies in the request
+            });
+                const result = await response.json();
+                console.log('Session check result:', result);
+                
+                if (result.authenticated) {
+                    console.log('User is authenticated, redirecting to dashboard...');
+                    // User is already logged in, redirect to dashboard
+                    window.location.href = '/';
+                } else {
+                    console.log('User is not authenticated');
+                }
+            } catch (error) {
+                console.log('Session check failed:', error);
+            }
+        }
+
+        // Check session on page load
+        checkSession();
+        
+        // Initialize form state - remove required attributes from hidden fields
+        if (isLoginMode) {
+            document.getElementById('first-name').removeAttribute('required');
+            document.getElementById('last-name').removeAttribute('required');
+        }
+    </script>
+</body>
+</html>
